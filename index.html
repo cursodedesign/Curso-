@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - Curso Design com Inteligência Virtual+</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #101820; /* Fundo escuro tecnológico */
+            --accent-green: #00e676; /* Verde vibrante para botões e detalhes */
+            --accent-glow: rgba(0, 230, 118, 0.5); /* Brilho verde */
+            --text-gold: #f5dfbb; /* Dourado suave para títulos principais */
+            --text-light: #ffffff; /* Texto branco padrão */
+            --text-dark: #ccced1; /* Texto secundário */
+            
+            /* Cores dos Módulos */
+            --mod1-color: #1aedda; /* Ciano/Verde Água */
+            --mod2-color: #fca311; /* Laranja Metálico */
+            --mod3-color: #8c92ac; /* Cinza Metálico/Slate */
+            --mod4-color: #b388ff; /* Roxo/Lavanda */
+            --mod5-color: #1aedda; /* Mesmo do Mod 1 */
+            --price-color: #f5dfbb; /* Dourado para preços */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Fundo com gradiente sutil para profundidade */
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(26, 237, 218, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(179, 136, 255, 0.05) 0%, transparent 40%);
+        }
+
+        /* Container Principal do Infográfico */
+        .infographic-container {
+            width: 100%;
+            max-width: 600px; /* Largura focada no formato mobile/infográfico */
+            background: linear-gradient(180deg, #121c26 0%, #101820 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        /* Botão "Inscrever Agora" do topo */
+        .top-subscribe {
+            background-color: var(--accent-green);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-shadow: 0 0 15px var(--accent-glow);
+            transition: transform 0.2s;
+            margin-bottom: 25px;
+        }
+
+        .top-subscribe:hover {
+            transform: scale(1.05);
+        }
+
+        /* Cabeçalho do Curso */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+
+        .course-label {
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            color: var(--text-gold);
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .description {
+            font-size: 14px;
+            color: var(--text-dark);
+            max-width: 90%;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Timeline / Módulos */
+        .timeline {
+            width: 100%;
+            position: relative;
+            padding-left: 30px; /* Espaço para a linha central */
+        }
+
+        /* Linha de conexão central */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 15px;
+            bottom: 20px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--mod1-color) 0%, var(--mod2-color) 25%, var(--mod3-color) 50%, var(--mod4-color) 75%, var(--mod5-color) 100%);
+            border-radius: 1px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Estilo Individual do Módulo */
+        .module-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .module-card:hover {
+            transform: translateX(5px);
+        }
+
+        /* Marcador da Timeline (Bolinha) */
+        .timeline-dot {
+            position: absolute;
+            left: -22px;
+            top: 25px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--primary-bg);
+            border: 2px solid;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        /* Número do Módulo */
+        .module-number {
+            font-size: 36px;
+            font-weight: 700;
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            opacity: 0.1;
+        }
+
+        /* Título e Conteúdo do Módulo */
+        .module-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .module-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .module-title {
+            font-weight: 600;
+            font-size: 18px;
+            margin: 0;
+            color: var(--text-light);
+        }
+
+        .module-content {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .module-content li {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .module-content li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            opacity: 0.7;
+        }
+
+        .module-activity {
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        /* Estilos Específicos por Módulo (Cores e Brilhos) */
+        
+        /* Módulo 1 */
+        .mod-1 {
+            color: var(--mod1-color);
+            border-color: rgba(26, 237, 218, 0.1);
+        }
+        .mod-1:hover { box-shadow: 0 0 20px rgba(26, 237, 218, 0.15); }
+
+        /* Módulo 2 */
+        .mod-2 {
+            color: var(--mod2-color);
+            border-color: rgba(252, 163, 17, 0.1);
+        }
+        .mod-2:hover { box-shadow: 0 0 20px rgba(252, 163, 17, 0.15); }
+
+        /* Módulo 3 */
+        .mod-3 {
+            color: var(--mod3-color);
+            border-color: rgba(140, 146, 172, 0.1);
+        }
+        .mod-3:hover { box-shadow: 0 0 20px rgba(140, 146, 172, 0.15); }
+
+        /* Módulo 4 */
+        .mod-4 {
+            color: var(--mod4-color);
+            border-color: rgba(179, 136, 255, 0.1);
+        }
+        .mod-4:hover { box-shadow: 0 0 20px rgba(179, 136, 255, 0.15); }
+
+        /* Módulo 5 */
+        .mod-5 {
+            color: var(--mod5-color);
+            border-color: rgba(26, 237, 218, 0.1);
+        }
+        .mod-5:hover { box-shadow: 0 0 20px rgba(26, 237, 218, 0.15); }
+
+        /* Nova Seção de Investimento */
+        .investment-section {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(245, 223, 187, 0.1);
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .investment-section h2 {
+            color: var(--text-gold);
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .price-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .price-box .type {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .price-box .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .price-box .detail {
+            font-size: 12px;
+            color: var(--text-dark);
+            opacity: 0.8;
+        }
+
+        .conditions {
+            text-align: left;
+            font-size: 14px;
+            color: var(--text-dark);
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .conditions li {
+            margin-bottom: 10px;
+            list-style: none;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .conditions li::before {
+            content: '📌';
+            position: absolute;
+            left: 0;
+        }
+
+        /* Botão Final "Quero me Inscrever Agora" */
+        .bottom-cta {
+            background-color: var(--accent-green);
+            color: #000;
+            width: 100%;
+            max-width: 300px;
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 0 20px var(--accent-glow);
+            transition: transform 0.2s, box-shadow 0.3s;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .bottom-cta:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        /* Rodapé com Localização */
+        footer {
+            text-align: center;
+            color: var(--text-dark);
+            font-size: 14px;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+            width: 100%;
+        }
+
+        footer strong {
+            color: var(--text-light);
+        }
+
+        /* Responsividade para telas muito pequenas */
+        @media (max-width: 480px) {
+            .infographic-container {
+                padding: 20px 10px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+            .timeline {
+                padding-left: 20px;
+            }
+            .timeline::before {
+                left: 10px;
+            }
+            .timeline-dot {
+                left: -27px;
+            }
+            .module-card {
+                padding: 15px;
+            }
+            .price-box {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="infographic-container">
+        <a href="https://wa.me/5521973513048?text=Olá,%20gostaria%20de%20me%20inscrever%20no%20Curso%20Design%20com%20IA." class="top-subscribe" target="_blank">Inscrever Agora</a>
+
+        <header>
+            <div class="course-label">Curso</div>
+            <h1>Design com Inteligência Virtual+</h1>
+            <p class="subtitle">Domine o Futuro do Design:</p>
+            <p class="description">
+                Crie Imagens, Vídeos e Artes Profissionais com IA.<br>
+                Curso prático para unir a criatividade humana com o poder da inteligência artificial. Saia do zero.
+            </p>
+        </header>
+
+        <div class="timeline">
+            
+            <div class="module-card mod-1">
+                <div class="timeline-dot" style="color: var(--mod1-color)"></div>
+                <div class="module-number">1</div>
+                <div class="module-header">
+                    <span class="module-icon">🤖</span>
+                    <h2 class="module-title">Módulo 1: Introdução ao Design e IA</h2>
+                </div>
+                <ul class="module-content">
+                    <li>O que é design?</li>
+                    <li>O que é IA?</li>
+                    <li>O que é prompt?</li>
+                    <li class="module-activity">Atividade prática: Criar prompt guiado</li>
+                </ul>
+            </div>
+
+            <div class="module-card mod-2">
+                <div class="timeline-dot" style="color: var(--mod2-color)"></div>
+                <div class="module-number">2</div>
+                <div class="module-header">
+                    <span class="module-icon">📸</span>
+                    <h2 class="module-title">Módulo 2: Criação de Imagens e Vídeos com IA</h2>
+                </div>
+                <ul class="module-content">
+                    <li>Ferramentas: Bing Image Creator</li>
+                    <li>Escrever bons prompts</li>
+                    <li>Criar imagem com IA</li>
+                    <li>Exploração de vídeos com IA</li>
+                </ul>
+            </div>
+
+            <div class="module-card mod-3">
+                <div class="timeline-dot" style="color: var(--mod3-color)"></div>
+                <div class="module-number">3</div>
+                <div class="module-header">
+                    <span class="module-icon">🎨</span>
+                    <h2 class="module-title">Módulo 3: InkScape Básico</h2>
+                </div>
+                <ul class="module-content">
+                    <li>Interface do InkScape</li>
+                    <li>Ferramentas básicas: formas, texto, corte</li>
+                    <li>Arte para Redes Sociais</li>
+                    <li class="module-activity">Atividade prática: Banner/convite</li>
+                </ul>
+            </div>
+
+            <div class="module-card mod-4">
+                <div class="timeline-dot" style="color: var(--mod4-color)"></div>
+                <div class="module-number">4</div>
+                <div class="module-header">
+                    <span class="module-icon">🎬</span>
+                    <h2 class="module-title">Módulo 4: Edição de Vídeo com ClipChamp</h2>
+                </div>
+                <ul class="module-content">
+                    <li>Apresentação do ClipChamp</li>
+                    <li>Importar vídeos e imagens</li>
+                    <li>Cortar, adicionar texto/música</li>
+                    <li>Vídeo de apresentação pessoal</li>
+                </ul>
+            </div>
+
+            <div class="module-card mod-5">
+                <div class="timeline-dot" style="color: var(--mod5-color)"></div>
+                <div class="module-number">5</div>
+                <div class="module-header">
+                    <span class="module-icon">✍️</span>
+                    <h2 class="module-title">Módulo 5: Criando Roteiros e Ideias com Copilot</h2>
+                </div>
+                <ul class="module-content">
+                    <li>Microsoft Copilot</li>
+                    <li>Exemplos: roteiros, posts, apresentações</li>
+                    <li>Atividade prática: Criar roteiro</li>
+                    <li>Comunicação escrita</li>
+                </ul>
+            </div>
+
+        </div> <div class="investment-section">
+            <h2>Investimento</h2>
+            <div class="price-container">
+                <div class="price-box">
+                    <div class="type">Pacote Completo</div>
+                    <div class="value">R$ 250</div>
+                    <div class="detail">pelos 05 módulos</div>
+                </div>
+                <div class="price-box">
+                    <div class="type">Módulo Avulso</div>
+                    <div class="value">R$ 60</div>
+                    <div class="detail">por módulo</div>
+                </div>
+            </div>
+            <ul class="conditions">
+                <li>Aulas **particulares**.</li>
+                <li>Realizadas no **local do aluno**.</li>
+                <li>Válido para a **área de cobertura no Rio de Janeiro**.</li>
+            </ul>
+        </div>
+
+        <a href="https://wa.me/5521973513048?text=Olá,%20gostaria%20de%20me%20inscrever%20no%20Curso%20Design%20com%20IA." class="bottom-cta" target="_blank">Quero me Inscrever Agora!</a>
+
+        <footer>
+            <p>Atendimento: **Rio de Janeiro** (Consultar Área de Cobertura)</p>
+        </footer>
+
+    </div> </body>
+</html>
